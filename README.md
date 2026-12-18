@@ -205,3 +205,18 @@ to the test runner using `--arguments` and it will forward to your interpreter.
     generated content.
 *   `test/` – Test cases for the Lox implementations.
 *   `tool/` – Dart package containing the build, test, and other scripts.
+
+## Using this checkout
+
+This copy is hosted at `siaslas/craftinginterpreters` and retains the original book and author attribution. Start from the repository root:
+
+```bash
+git clone https://github.com/siaslas/craftinginterpreters.git
+cd craftinginterpreters
+make get
+make clox jlox
+./clox
+./jlox
+```
+
+The build requires Make, a C compiler, a Java JDK (`java`/`javac`), and Dart compatible with `tool/pubspec.yaml`. `make get` downloads the Dart tooling dependencies. At the interpreter prompt, enter Lox statements; pass a `.lox` file as an argument to execute a script. Use `make test_clox` or `make test_jlox` for the matching test suite, and `make book`/`make serve` for the book workflow described above. These commands use the checked-in Makefile and source rather than any committed executable from another machine.
